@@ -40,7 +40,7 @@ export async function POST(req: Request) {
       // Send email to the admin about the pending request
       await transporter.sendMail({
         from: `"Gonçalo Xavier" <goncaloxavierdocaria@gmail.com>`,
-        to: process.env.ADMIN_EMAIL,
+        to: "goncaloxavierdocaria@gmail.com",
         subject: newOrder.language === 'en' ? 'New Pending Order' : 'Novo Pedido Pendente',
         html: await render(PendingRequestEmail({ order: JSON.parse(JSON.stringify(newOrder)) })),
       });
