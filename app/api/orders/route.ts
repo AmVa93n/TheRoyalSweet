@@ -36,6 +36,14 @@ export async function POST(req: Request) {
         subject: newOrder.language === 'en' ? 'We have received your request' : 'Recebemos o seu pedido',
         html: await render(PendingRequestEmail({ order: JSON.parse(JSON.stringify(newOrder)) })),
       });
+
+      // Send email to the admin about the pending request
+      await transporter.sendMail({
+        from: `"Gonçalo Xavier" <goncaloxavierdocaria@gmail.com>`,
+        to: process.env.ADMIN_EMAIL,
+        subject: newOrder.language === 'en' ? 'New Pending Order' : 'Novo Pedido Pendente',
+        html: await render(PendingRequestEmail({ order: JSON.parse(JSON.stringify(newOrder)) })),
+      });
     } else if (newOrder.status === OrderStatus.PAID) {
       // Send email to the user about order confirmation
       await transporter.sendMail({
